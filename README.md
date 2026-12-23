@@ -1,106 +1,38 @@
-# FinanceGroup
+# Finanças compartilhadas
 
-FinanceGroup e um app web mobile-first para gestao financeira privada entre pessoas, familias ou grupos que dividem despesas.
+Organização de receitas e despesas com grupos, participantes e modalidades de rateio.
 
-O foco nao e expor renda, saldo ou gastos pessoais. O app calcula repasses e saldos entre participantes mantendo dados sensiveis privados por usuario.
+**Estado:** Aplicação em evolução.
 
-## Ideia central
+## Tecnologias
 
-- Tudo nasce privado por padrao.
-- Cada usuario tem suas proprias categorias, entradas, saidas, dividas e bases de calculo.
-- Despesas compartilhadas acontecem dentro de grupos.
-- Cada grupo pode ter regra de divisao propria: 50/50, proporcional, percentual fixo ou individual.
-- Uma despesa de grupo pode registrar quanto cada integrante ja pagou.
-- O sistema calcula quem deve pagar, quem deve receber e o saldo final.
+TypeScript, Next.js, React, Supabase.
 
-## Funcionalidades atuais
+## Problema e abordagem
 
-- Login e cadastro com Supabase Auth.
-- Perfil basico de usuario.
-- Dashboard mobile-first.
-- Categorias individuais por usuario.
-- Lancamentos privados.
-- Compromissos mensais.
-- Dividas e parcelamentos.
-- Grupos compartilhados.
-- Convites por link.
-- Despesas de grupo com pagamentos por membro.
-- API preparada para integracao futura com IA/chat.
-- Schema Supabase com RLS para isolamento de dados.
+Modela a diferença entre finanças privadas e despesas compartilhadas. Grupos e participantes possuem regras de rateio, com modalidades igualitária, proporcional, percentual e individual descritas no domínio.
 
-## Stack
+- Receitas, despesas e categorias.
+- Grupos, participantes e itens compartilhados.
+- Conexões entre usuários e dados de acerto financeiro.
+- API Next.js e migrações Supabase.
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Supabase
-- Vercel
-- Yarn
+Comece por `src/lib/finance.ts` para entender os contratos e cálculos. Configure `.env.example` e um projeto Supabase de desenvolvimento; consulte [implantação](docs/deploy.md) e as migrações antes de executar `npm run dev`. Não aplique migrações em bases de produção para testar o portfólio.
 
-## Variaveis de ambiente
+## Como o projeto está organizado
 
-Crie um `.env.local` apenas para desenvolvimento local:
+- [`src/lib/finance.ts`](src/lib/finance.ts)
+- [`src/app/api/groups`](src/app/api/groups)
+- [`supabase/migrations`](supabase/migrations)
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
+## Exploração e execução
 
-Na Vercel, configure as mesmas variaveis em **Settings > Environment Variables**.
+Dependências e comandos estão definidos em [`package.json`](package.json).
 
-## Desenvolvimento
+As instruções técnicas anteriores foram preservadas em [Documentação anterior](https://github.com/GabeMCM/FinanceGroup/blob/272f0a1ea3e1edb307486230310947a034e75bda/README.md). Elas podem conter referências específicas do ambiente original.
 
-```bash
-yarn install
-yarn dev
-```
+Esta apresentação foi preparada a partir de leitura estática do código. A execução, as integrações externas e os testes da aplicação não foram validados nesta revisão.
 
-Abra:
+## Escopo e limitações
 
-```text
-http://127.0.0.1:3001
-```
-
-## Banco de dados
-
-O schema esta em:
-
-```text
-supabase/migrations/202606160001_initial_schema.sql
-```
-
-Para configurar manualmente:
-
-1. Crie um projeto no Supabase.
-2. Abra o SQL Editor.
-3. Cole e execute o conteudo da migration.
-4. Copie `Project URL` e `publishable key`.
-5. Configure as variaveis no ambiente local ou na Vercel.
-
-## Deploy
-
-A ordem recomendada e:
-
-1. Configurar Supabase.
-2. Aplicar migrations.
-3. Configurar variaveis na Vercel.
-4. Fazer deploy do app Next.js.
-
-Mais detalhes em:
-
-```text
-docs/deploy.md
-```
-
-## Privacidade
-
-O app foi desenhado para nunca exibir para outra pessoa:
-
-- salario;
-- ganhos privados;
-- gastos pessoais;
-- saldo disponivel;
-- patrimonio;
-- base financeira bruta.
-
-O que pode ser compartilhado sao apenas resultados de divisao, repasses e saldos finais dentro dos grupos permitidos.
+Endpoint de intenções do assistente normaliza solicitações; não comprova execução financeira por IA.
